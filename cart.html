@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Səbət | Aura</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .cart-items {
+            background: var(--surface-color);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+            gap: 20px;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            background: var(--bg-color);
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .remove-btn {
+            color: var(--error-color);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .cart-summary {
+            background: var(--surface-color);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            height: fit-content;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .summary-row.total {
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .quantity-controls {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container navbar">
+            <div class="logo"><a href="index.html">Aura</a></div>
+            <nav class="nav-links">
+                <a href="index.html">Ana Səhifə</a>
+                <a href="products.html">Kolleksiya</a>
+                <a href="about.html">Haqqımızda</a>
+                <a href="contact.html">Əlaqə</a>
+            </nav>
+            <div class="nav-icons">
+                <a href="#" id="auth-link" title="Hesab"><i class="far fa-user"></i></a>
+                <a href="wishlist.html" title="Bəyənilənlər">
+                    <i class="far fa-heart"></i>
+                    <span class="badge" id="wishlist-badge" style="display: none;">0</span>
+                </a>
+                <a href="cart.html" title="Səbət" style="color: var(--primary-color);">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="badge" id="cart-badge" style="display: none;">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <div class="container">
+            <h1>Səbətim</h1>
+        </div>
+    </div>
+
+    <div class="container cart-layout" id="cart-container">
+        <!-- Rendered via JS -->
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">Aura</a>
+                    <p>Müasir və klassik dizaynları özündə birləşdirən premium zərgərlik markası. Hər detalında incəlik
+                        və zəriflik gizlidir.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Sürətli Keçidlər</h4>
+                    <ul>
+                        <li><a href="index.html">Ana Səhifə</a></li>
+                        <li><a href="products.html">Kolleksiya</a></li>
+                        <li><a href="about.html">Haqqımızda</a></li>
+                        <li><a href="contact.html">Əlaqə</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Kömək</h4>
+                    <ul>
+                        <li><a href="#">Sifarişin İzlənməsi</a></li>
+                        <li><a href="#">Çatdırılma və Qaytarma</a></li>
+                        <li><a href="#">Tez-tez Verilən Suallar</a></li>
+                        <li><a href="#">Məxfilik Siyasəti</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Bizi İzləyin</h4>
+                    <p>Ən son yeniliklərdən xəbərdar olun.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Aura Zərgərlik. Bütün hüquqlar qorunur.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('cart-container');
+
+            function renderCart() {
+                if (cart.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state" style="grid-column: 1 / -1;">
+                            <i class="fas fa-shopping-bag"></i>
+                            <h2>Səbətiniz boşdur</h2>
+                            <p style="margin: 15px 0 25px; color: var(--text-light);">Zərif kolleksiyamıza nəzər yetirin və alış-verişə başlayın.</p>
+                            <a href="products.html" class="btn">Alış-verişə Başla</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                let itemsHtml = '<div class="cart-items">';
+                let subtotal = 0;
+
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    subtotal += itemTotal;
+
+                    itemsHtml += `
+                        <div class="cart-item">
+                            <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+                            <div class="cart-item-details">
+                                <h3 class="cart-item-title">${item.name}</h3>
+                                <p style="color: var(--text-light); font-size: 0.9rem;">Qiymət: ${item.price.toFixed(2)} ₼</p>
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                                    <span>${item.quantity}</span>
+                                    <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <p style="font-weight: 500; font-size: 1.1rem; margin-bottom: 10px;">${itemTotal.toFixed(2)} ₼</p>
+                                <button class="remove-btn" onclick="removeFromCart(${item.id})"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                itemsHtml += '</div>';
+
+                const shipping = subtotal > 100 ? 0 : 5;
+                const total = subtotal + shipping;
+
+                const summaryHtml = `
+                    <div class="cart-summary">
+                        <h3 style="margin-bottom: 20px; font-family: var(--font-body);">Sifariş Xülasəsi</h3>
+                        <div class="summary-row">
+                            <span>Məhsullar:</span>
+                            <span>${subtotal.toFixed(2)} ₼</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Çatdırılma:</span>
+                            <span>${shipping === 0 ? 'Pulsuz' : shipping.toFixed(2) + ' ₼'}</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Cəmi:</span>
+                            <span style="color: var(--primary-color);">${total.toFixed(2)} ₼</span>
+                        </div>
+                        <button class="btn" style="width: 100%; margin-top: 20px;" onclick="checkout()">Sifarişi Tamamla</button>
+                        ${shipping > 0 ? `<p style="font-size: 0.8rem; color: var(--text-light); margin-top: 10px; text-align: center;">100 ₼-dən yuxarı sifarişlərdə çatdırılma pulsuzdur.</p>` : ''}
+                    </div>
+                `;
+
+                container.innerHTML = itemsHtml + summaryHtml;
+            }
+
+            window.updateQuantity = function (id, change) {
+                const item = cart.find(i => i.id === id);
+                if (item) {
+                    item.quantity += change;
+                    if (item.quantity <= 0) {
+                        removeFromCart(id);
+                    } else {
+                        localStorage.setItem('cart', JSON.stringify(cart));
+                        updateNavBadges();
+                        renderCart();
+                    }
+                }
+            };
+
+            window.removeFromCart = function (id) {
+                cart = cart.filter(i => i.id !== id);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateNavBadges();
+                renderCart();
+            };
+
+            window.checkout = function () {
+                if (!currentUser) {
+                    alert("Sifarişi tamamlamaq üçün əvvəlcə giriş etməlisiniz.");
+                    window.location.href = "login.html";
+                    return;
+                }
+
+                if (cart.length === 0) {
+                    alert("Səbətiniz boşdur.");
+                    return;
+                }
+
+                // Create order
+                const orderId = Date.now(); // Simple ID generation
+                const order = {
+                    id: orderId,
+                    date: new Date().toISOString(),
+                    userEmail: currentUser.email,
+                    items: cart.map(item => ({ product: item, quantity: item.quantity })),
+                    total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0),
+                    status: 'pending'
+                };
+
+                // Save order
+                const orders = JSON.parse(localStorage.getItem('orders')) || [];
+                orders.push(order);
+                localStorage.setItem('orders', JSON.stringify(orders));
+
+                // Clear cart
+                cart = [];
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateNavBadges();
+
+                alert(`Sifarişiniz uğurla qeydə alındı! Sifariş №${orderId}. Təşəkkür edirik.`);
+                renderCart();
+            };
+
+            renderCart();
+        });
+    </script>
+</body>
+
+</html>

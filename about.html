@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haqqımızda | Aura</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .about-section {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+
+        .about-section:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            flex: 1;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+        }
+
+        @media (max-width: 768px) {
+            .about-section, .about-section:nth-child(even) {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container navbar">
+            <div class="logo"><a href="index.html">Aura</a></div>
+            <nav class="nav-links">
+                <a href="index.html">Ana Səhifə</a>
+                <a href="products.html">Kolleksiya</a>
+                <a href="about.html" class="active">Haqqımızda</a>
+                <a href="contact.html">Əlaqə</a>
+            </nav>
+            <div class="nav-icons">
+                <a href="login.html" id="auth-link" title="Hesab"><i class="far fa-user"></i></a>
+                <a href="wishlist.html" title="Bəyənilənlər">
+                    <i class="far fa-heart"></i>
+                    <span class="badge" id="wishlist-badge" style="display: none;">0</span>
+                </a>
+                <a href="cart.html" title="Səbət">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="badge" id="cart-badge" style="display: none;">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <div class="container">
+            <h1>Haqqımızda</h1>
+            <p>Hekayəmiz, dəyərlərimiz və sənətkarlığımız</p>
+        </div>
+    </div>
+
+    <div class="container" style="margin-bottom: 80px;">
+        <div class="about-section">
+            <div class="about-content">
+                <h2>Hekayəmiz</h2>
+                <p>Aura Zərgərlik, incəsənətə və zərifliyə olan sevgidən yaranmışdır. Məqsədimiz təkcə zinət əşyaları yaratmaq deyil, həm də insanların ən özəl anlarını əbədiləşdirməkdir.</p>
+                <p>Hər bir dizaynımız, klassik ənənələri müasir estetika ilə birləşdirərək, təbiətin gözəlliyindən ilham alır. Aura ilə hər bir parça, sizin unikal hekayənizin bir hissəsinə çevrilir.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hekayəmiz">
+            </div>
+        </div>
+
+        <div class="about-section">
+            <div class="about-content">
+                <h2>Sənətkarlıq və Keyfiyyət</h2>
+                <p>Bizim üçün keyfiyyət hər şeydən üstündür. Usta zərgərlərimiz tərəfindən böyük diqqət və sevgi ilə hazırlanan hər bir məhsulda ən yüksək keyfiyyətli qızıl, gümüş və təbii daşlardan istifadə olunur.</p>
+                <p>Məhsullarımızın uzun ömürlü olması və nəsildən-nəslə keçə bilməsi üçün ən kiçik detallara belə xüsusi diqqət yetiririk.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1589697525281-2292a1068c9f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sənətkarlıq">
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">Aura</a>
+                    <p>Müasir və klassik dizaynları özündə birləşdirən premium zərgərlik markası. Hər detalında incəlik və zəriflik gizlidir.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Sürətli Keçidlər</h4>
+                    <ul>
+                        <li><a href="index.html">Ana Səhifə</a></li>
+                        <li><a href="products.html">Kolleksiya</a></li>
+                        <li><a href="about.html">Haqqımızda</a></li>
+                        <li><a href="contact.html">Əlaqə</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Kömək</h4>
+                    <ul>
+                        <li><a href="#">Sifarişin İzlənməsi</a></li>
+                        <li><a href="#">Çatdırılma və Qaytarma</a></li>
+                        <li><a href="#">Tez-tez Verilən Suallar</a></li>
+                        <li><a href="#">Məxfilik Siyasəti</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Bizi İzləyin</h4>
+                    <p>Ən son yeniliklərdən xəbərdar olun.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Aura Zərgərlik. Bütün hüquqlar qorunur.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

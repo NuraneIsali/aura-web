@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profilim | Aura</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container navbar">
+            <div class="logo"><a href="index.html">Aura</a></div>
+            <nav class="nav-links">
+                <a href="index.html">Ana Səhifə</a>
+                <a href="products.html">Kolleksiya</a>
+                <a href="about.html">Haqqımızda</a>
+                <a href="contact.html">Əlaqə</a>
+            </nav>
+            <div class="nav-icons">
+                <a href="profile.html" id="auth-link" title="Hesab" class="auth-link-active"><i
+                        class="fas fa-user"></i></a>
+                <a href="wishlist.html" title="Bəyənilənlər">
+                    <i class="far fa-heart"></i>
+                    <span class="badge is-hidden" id="wishlist-badge">0</span>
+                </a>
+                <a href="cart.html" title="Səbət">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="badge is-hidden" id="cart-badge">0</span>
+                </a>
+
+                <button id="theme-toggle" title="Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <div class="container">
+            <h1>Profilim</h1>
+        </div>
+    </div>
+
+    <div class="container profile-layout" id="profile-container">
+        <!-- Rendered via JS -->
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">Aura</a>
+                    <p>Müasir və klassik dizaynları özündə birləşdirən premium zərgərlik markası. Hər detalında incəlik
+                        və zəriflik gizlidir.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Sürətli Keçidlər</h4>
+                    <ul>
+                        <li><a href="index.html">Ana Səhifə</a></li>
+                        <li><a href="products.html">Kolleksiya</a></li>
+                        <li><a href="about.html">Haqqımızda</a></li>
+                        <li><a href="contact.html">Əlaqə</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Kömək</h4>
+                    <ul>
+                        <li><a href="#">Sifarişin İzlənməsi</a></li>
+                        <li><a href="#">Çatdırılma və Qaytarma</a></li>
+                        <li><a href="#">Tez-tez Verilən Suallar</a></li>
+                        <li><a href="#">Məxfilik Siyasəti</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Bizi İzləyin</h4>
+                    <p>Ən son yeniliklərdən xəbərdar olun.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Aura Zərgərlik. Bütün hüquqlar qorunur.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('profile-container');
+
+            if (!currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const escapeHtml = (value) => String(value || '')
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;')
+                .replaceAll("'", '&#039;');
+
+            const getProfileUser = () => JSON.parse(localStorage.getItem('currentUser')) || currentUser;
+            const displayValue = (value) => value ? escapeHtml(value) : 'Əlavə edilməyib';
+
+            function getUserOrders() {
+                const allOrders = JSON.parse(localStorage.getItem('orders')) || [];
+                const profileUser = getProfileUser();
+                return allOrders.filter(order => order.userEmail === profileUser.email);
+            }
+
+            function formatDate(dateString) {
+                const date = new Date(dateString);
+                return date.toLocaleDateString('az-AZ');
+            }
+
+            function getStatusText(status) {
+                const statusMap = {
+                    pending: 'Gözləyir',
+                    processing: 'Hazırlanır',
+                    shipped: 'Göndərilib',
+                    delivered: 'Çatdırılıb',
+                    cancelled: 'Ləğv olunub'
+                };
+                return statusMap[status] || status;
+            }
+
+            function getStatusClass(status) {
+                const classMap = {
+                    pending: 'pending',
+                    processing: 'processing',
+                    shipped: 'shipped',
+                    delivered: 'completed',
+                    cancelled: 'cancelled'
+                };
+                return classMap[status] || '';
+            }
+
+            function syncUserProfile(updatedUser) {
+                const users = JSON.parse(localStorage.getItem('users')) || [];
+                const userIndex = users.findIndex(user => user.email === updatedUser.email);
+
+                if (userIndex > -1) {
+                    users[userIndex] = {
+                        ...users[userIndex],
+                        ...updatedUser
+                    };
+                    localStorage.setItem('users', JSON.stringify(users));
+                }
+
+                localStorage.setItem('currentUser', JSON.stringify(updatedUser));
+            }
+
+            function renderProfile() {
+                const profileUser = getProfileUser();
+                const userName = escapeHtml(profileUser.name || profileUser.email?.split('@')[0] || 'İstifadəçi');
+                const userEmail = escapeHtml(profileUser.email || '');
+                const userPhone = profileUser.phone || '';
+                const userAddress = profileUser.address || '';
+                const profileImage = profileUser.profileImage || '';
+                const avatarMarkup = profileImage
+                    ? `<img src="${profileImage}" alt="Profil şəkli">`
+                    : '<i class="far fa-user"></i>';
+
+                container.innerHTML = `
+                    <aside class="profile-sidebar">
+                        <div class="user-info">
+                            <div class="user-avatar">${avatarMarkup}</div>
+                            <label for="profile-image-input" class="upload-avatar-btn" title="Profil şəkli əlavə et">
+                                <i class="fas fa-camera"></i>
+                            </label>
+                            <input type="file" id="profile-image-input" accept="image/*" hidden>
+                            <h3 class="user-name">${userName}</h3>
+                            <p class="user-email">${userEmail}</p>
+                        </div>
+                        <ul class="profile-menu">
+                            <li><a href="#" class="tab-btn active" data-target="personal"><i class="far fa-id-card"></i> Şəxsi Məlumatlar</a></li>
+                            <li><a href="#" class="tab-btn" data-target="orders"><i class="fas fa-box"></i> Sifarişlərim</a></li>
+                            <li><a href="wishlist.html"><i class="far fa-heart"></i> Bəyənilənlər</a></li>
+                            <li><a href="#" id="logout-btn" class="logout-link"><i class="fas fa-sign-out-alt"></i> Çıxış</a></li>
+                        </ul>
+                    </aside>
+
+                    <main class="profile-content">
+                        <div class="content-section active" id="personal">
+                            <h2 class="section-title">Şəxsi Məlumatlar</h2>
+                            <div class="info-grid">
+                                <div class="info-card">
+                                    <h4>Ad və Soyad</h4>
+                                    <p>${userName}</p>
+                                </div>
+                                <div class="info-card">
+                                    <h4>E-poçt</h4>
+                                    <p>${userEmail}</p>
+                                </div>
+                                <div class="info-card">
+                                    <h4>Telefon</h4>
+                                    <p>${displayValue(userPhone)}</p>
+                                </div>
+                                <div class="info-card">
+                                    <h4>Ünvan</h4>
+                                    <p>${displayValue(userAddress)}</p>
+                                </div>
+                            </div>
+
+                            <form class="profile-edit-form" id="profile-edit-form">
+                                <h3>Məlumatları Yenilə</h3>
+                                <div class="form-group">
+                                    <label for="profile-name">Ad və Soyad</label>
+                                    <input type="text" id="profile-name" value="${escapeHtml(profileUser.name || '')}" autocomplete="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profile-phone">Telefon</label>
+                                    <input type="tel" id="profile-phone" value="${escapeHtml(userPhone)}" placeholder="+994 XX XXX XX XX" autocomplete="tel">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profile-address">Ünvan</label>
+                                    <textarea id="profile-address" rows="3" placeholder="\u00c7atd\u0131r\u0131lma \u00fcnvan\u0131n\u0131z\u0131 daxil edin">${escapeHtml(userAddress)}</textarea>
+                                </div>
+                                <button type="submit" class="btn">Yadda saxla</button>
+                                <p class="profile-save-message" id="profile-save-message" aria-live="polite"></p>
+                            </form>
+                        </div>
+
+                        <div class="content-section" id="orders">
+                            <h2 class="section-title">Sifarişlərim</h2>
+                            <table class="order-history">
+                                <thead>
+                                    <tr>
+                                        <th>Sifariş No</th>
+                                        <th>Tarix</th>
+                                        <th>Məbləğ</th>
+                                        <th>Status</th>
+                                        <th>Əməliyyat</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="orders-tbody">
+                                    <!-- Orders will be rendered here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </main>
+                `;
+
+                bindProfileEvents();
+                renderOrders();
+            }
+
+            function renderOrders() {
+                const ordersTbody = document.getElementById('orders-tbody');
+                const userOrders = getUserOrders();
+
+                if (userOrders.length === 0) {
+                    ordersTbody.innerHTML = '<tr><td colspan="5" class="empty-orders">Hələ heç bir sifarişiniz yoxdur.</td></tr>';
+                    return;
+                }
+
+                ordersTbody.innerHTML = userOrders.map(order => `
+                    <tr>
+                        <td>#${order.id}</td>
+                        <td>${formatDate(order.date)}</td>
+                        <td>${order.total.toFixed(2)} ₼</td>
+                        <td><span class="status ${getStatusClass(order.status)}">${getStatusText(order.status)}</span></td>
+                        <td><button class="btn-link" onclick="viewOrderDetails(${order.id})">Ətraflı</button></td>
+                    </tr>
+                `).join('');
+            }
+
+            function viewOrderDetails(orderId) {
+                const userOrders = getUserOrders();
+                const order = userOrders.find(o => o.id === orderId);
+                if (!order) return;
+
+                const itemsHtml = order.items.map(item => `
+                    <div class="order-item">
+                        <img src="${item.product.image}" alt="${item.product.name}" style="width: 50px; height: 50px; object-fit: cover; margin-right: 10px;">
+                        <div>
+                            <strong>${item.product.name}</strong><br>
+                            Say: ${item.quantity} | Qiymət: ${item.product.price.toFixed(2)} ₼
+                        </div>
+                    </div>
+                `).join('');
+
+                const modalHtml = `
+                    <div class="modal-overlay" id="order-modal">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h3>Sifariş #${order.id}</h3>
+                                <button class="modal-close" onclick="closeOrderModal()">&times;</button>
+                            </div>
+                            <div class="modal-body">
+                                <p><strong>Tarix:</strong> ${formatDate(order.date)}</p>
+                                <p><strong>Status:</strong> <span class="status ${getStatusClass(order.status)}">${getStatusText(order.status)}</span></p>
+                                <p><strong>Ümumi məbləğ:</strong> ${order.total.toFixed(2)} ₼</p>
+                                <h4>Məhsullar:</h4>
+                                <div class="order-items">
+                                    ${itemsHtml}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                document.body.insertAdjacentHTML('beforeend', modalHtml);
+            }
+
+            function closeOrderModal() {
+                const modal = document.getElementById('order-modal');
+                if (modal) modal.remove();
+            }
+
+            function bindProfileEvents() {
+                const tabBtns = document.querySelectorAll('.tab-btn');
+                const sections = document.querySelectorAll('.content-section');
+
+                tabBtns.forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
+
+                        tabBtns.forEach(item => item.classList.remove('active'));
+                        sections.forEach(section => section.classList.remove('active'));
+
+                        btn.classList.add('active');
+                        const targetSection = document.getElementById(btn.dataset.target);
+                        if (targetSection) targetSection.classList.add('active');
+                    });
+                });
+
+                document.getElementById('profile-edit-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const profileUser = getProfileUser();
+                    const updatedUser = {
+                        ...profileUser,
+                        name: document.getElementById('profile-name').value.trim(),
+                        phone: document.getElementById('profile-phone').value.trim(),
+                        address: document.getElementById('profile-address').value.trim()
+                    };
+
+                    if (!updatedUser.name) {
+                        alert('Ad v\u0259 Soyad bo\u015f ola bilm\u0259z.');
+                        return;
+                    }
+
+                    syncUserProfile(updatedUser);
+                    renderProfile();
+
+                    const message = document.getElementById('profile-save-message');
+                    if (message) message.textContent = 'Məlumatlar yeniləndi.';
+                });
+
+                const imageInput = document.getElementById('profile-image-input');
+                if (imageInput) {
+                    imageInput.addEventListener('change', (e) => {
+                        const file = e.target.files[0];
+                        if (!file) return;
+
+                        if (!file.type.startsWith('image/')) {
+                            alert('Zəhmət olmasa şəkil faylı seçin.');
+                            return;
+                        }
+
+                        if (file.size > 1024 * 1024) {
+                            alert('Fayl ölçüsü 1 MB-dan böyük ola bilməz.');
+                            return;
+                        }
+
+                        const reader = new FileReader();
+                        reader.onload = () => {
+                            const profileUser = getProfileUser();
+                            const updatedUser = {
+                                ...profileUser,
+                                profileImage: reader.result
+                            };
+
+                            syncUserProfile(updatedUser);
+                            renderProfile();
+                        };
+                        reader.readAsDataURL(file);
+                    });
+                }
+
+                document.getElementById('logout-btn').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    localStorage.removeItem('currentUser');
+                    window.location.href = 'index.html';
+                });
+            }
+
+            renderProfile();
+        });
+    </script>
+</body>
+
+</html>

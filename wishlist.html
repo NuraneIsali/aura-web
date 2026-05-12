@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bəyənilənlər | Aura</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--border-color);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container navbar">
+            <div class="logo"><a href="index.html">Aura</a></div>
+            <nav class="nav-links">
+                <a href="index.html">Ana Səhifə</a>
+                <a href="products.html">Kolleksiya</a>
+                <a href="about.html">Haqqımızda</a>
+                <a href="contact.html">Əlaqə</a>
+            </nav>
+            <div class="nav-icons">
+                <a href="#" id="auth-link" title="Hesab"><i class="far fa-user"></i></a>
+                <a href="wishlist.html" title="Bəyənilənlər" style="color: var(--primary-color);">
+                    <i class="fas fa-heart"></i>
+                    <span class="badge" id="wishlist-badge" style="display: none;">0</span>
+                </a>
+                <a href="cart.html" title="Səbət">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="badge" id="cart-badge" style="display: none;">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <div class="container">
+            <h1>Bəyənilənlər</h1>
+            <p>Sevimli zərgərlik əşyalarınızın siyahısı</p>
+        </div>
+    </div>
+
+    <div class="container wishlist-grid" id="wishlist-container">
+        <!-- Rendered via JS -->
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">Aura</a>
+                    <p>Müasir və klassik dizaynları özündə birləşdirən premium zərgərlik markası. Hər detalında incəlik və zəriflik gizlidir.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Sürətli Keçidlər</h4>
+                    <ul>
+                        <li><a href="index.html">Ana Səhifə</a></li>
+                        <li><a href="products.html">Kolleksiya</a></li>
+                        <li><a href="about.html">Haqqımızda</a></li>
+                        <li><a href="contact.html">Əlaqə</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Kömək</h4>
+                    <ul>
+                        <li><a href="#">Sifarişin İzlənməsi</a></li>
+                        <li><a href="#">Çatdırılma və Qaytarma</a></li>
+                        <li><a href="#">Tez-tez Verilən Suallar</a></li>
+                        <li><a href="#">Məxfilik Siyasəti</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Bizi İzləyin</h4>
+                    <p>Ən son yeniliklərdən xəbərdar olun.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Aura Zərgərlik. Bütün hüquqlar qorunur.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('wishlist-container');
+            
+            function renderWishlist() {
+                if (wishlist.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <i class="far fa-heart"></i>
+                            <h2>İstək siyahınız boşdur</h2>
+                            <p style="margin: 15px 0 25px; color: var(--text-light);">Bəyəndiyiniz məhsulları bura əlavə edərək daha sonra asanlıqla tapa bilərsiniz.</p>
+                            <a href="products.html" class="btn">Kolleksiyaya Bax</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = '';
+
+                wishlist.forEach(product => {
+                    const card = document.createElement('div');
+                    card.className = 'product-card';
+                    card.innerHTML = `
+                        <img src="${product.image}" alt="${product.name}" class="product-img">
+                        <div class="product-info">
+                            <p class="product-category">${product.category}</p>
+                            <h3 class="product-title"><a href="#">${product.name}</a></h3>
+                            <p class="product-price">${product.price.toFixed(2)} ₼</p>
+                            <div class="card-actions">
+                                <button class="action-btn" onclick="moveToCart(${product.id})" title="Səbətə at">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </button>
+                                <button class="action-btn" onclick="removeFromWishlist(${product.id})" title="Siyahıdan çıxar">
+                                    <i class="fas fa-trash" style="color: var(--error-color);"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+
+            window.removeFromWishlist = function(id) {
+                wishlist = wishlist.filter(i => i.id !== id);
+                localStorage.setItem('wishlist', JSON.stringify(wishlist));
+                updateNavBadges();
+                renderWishlist();
+            };
+
+            window.moveToCart = function(id) {
+                addToCart(id); // from main.js
+                removeFromWishlist(id);
+            };
+
+            renderWishlist();
+        });
+    </script>
+</body>
+</html>

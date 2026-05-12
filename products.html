@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kolleksiya | Aura</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .products-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .sidebar {
+            background: var(--surface-color);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            height: fit-content;
+        }
+
+        .filter-group {
+            margin-bottom: 25px;
+        }
+
+        .filter-group h4 {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+        }
+
+        .filter-options label {
+            display: block;
+            margin-bottom: 10px;
+            cursor: pointer;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .filter-options label:hover {
+            color: var(--primary-color);
+        }
+
+        .filter-options input {
+            margin-right: 10px;
+            accent-color: var(--primary-color);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            /* Reduced from 30px for tighter layout */
+        }
+
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 50px;
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 900px) {
+            .products-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header (Same as index) -->
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <a href="index.html">Aura</a>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Ana Səhifə</a>
+                <a href="products.html" class="active">Kolleksiya</a>
+                <a href="about.html">Haqqımızda</a>
+                <a href="contact.html">Əlaqə</a>
+            </nav>
+            <div class="nav-icons">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Axtarış...">
+                </div>
+                <a href="#" id="auth-link" title="Hesab"><i class="far fa-user"></i></a>
+                <a href="wishlist.html" title="Bəyənilənlər">
+                    <i class="far fa-heart"></i>
+                    <span class="badge" id="wishlist-badge" style="display: none;">0</span>
+                </a>
+                <a href="cart.html" title="Səbət">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="badge" id="cart-badge" style="display: none;">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>Kolleksiya</h1>
+            <p>Sizin üçün xüsusi olaraq seçilmiş zərgərlik inciləri</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container products-layout">
+        <!-- Sidebar Filters -->
+        <aside class="sidebar">
+            <div class="filter-group">
+                <h4>Kateqoriyalar</h4>
+                <div class="filter-options">
+                    <label><input type="checkbox" class="category-filter" value="bütün" checked> Bütün Məhsullar</label>
+                    <label><input type="checkbox" class="category-filter" value="uzuk"> Üzüklər</label>
+                    <label><input type="checkbox" class="category-filter" value="sirga"> Sırğalar</label>
+                    <label><input type="checkbox" class="category-filter" value="boyunbagi"> Boyunbağılar</label>
+                    <label><input type="checkbox" class="category-filter" value="qolbaq"> Qolbaqlar</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h4>Qiymət</h4>
+                <div class="filter-options">
+                    <input type="range" id="price-range" min="0" max="200" value="200" style="width: 100%;">
+                    <div
+                        style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 0.9rem; color: var(--text-light);">
+                        <span>0 ₼</span>
+                        <span id="price-value">200 ₼</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Products Grid -->
+        <main>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <p id="product-count" style="color: var(--text-light);">0 məhsul tapıldı</p>
+                <select id="sort-select"
+                    style="padding: 8px; border: 1px solid var(--border-color); border-radius: 4px; color: var(--text-main);">
+                    <option value="default">Sıralama: Standart</option>
+                    <option value="price-asc">Ucuzdan Bahaya</option>
+                    <option value="price-desc">Bahadan Ucuza</option>
+                </select>
+            </div>
+
+            <div class="products-grid" id="products-grid">
+                <!-- Products dynamically inserted here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">Aura</a>
+                    <p>Müasir və klassik dizaynları özündə birləşdirən premium zərgərlik markası. Hər detalında incəlik
+                        və zəriflik gizlidir.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Sürətli Keçidlər</h4>
+                    <ul>
+                        <li><a href="index.html">Ana Səhifə</a></li>
+                        <li><a href="products.html">Kolleksiya</a></li>
+                        <li><a href="about.html">Haqqımızda</a></li>
+                        <li><a href="contact.html">Əlaqə</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Kömək</h4>
+                    <ul>
+                        <li><a href="#">Sifarişin İzlənməsi</a></li>
+                        <li><a href="#">Çatdırılma və Qaytarma</a></li>
+                        <li><a href="#">Tez-tez Verilən Suallar</a></li>
+                        <li><a href="#">Məxfilik Siyasəti</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Bizi İzləyin</h4>
+                    <p>Ən son yeniliklərdən xəbərdar olun.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Aura Zərgərlik. Bütün hüquqlar qorunur.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Products Page Specific Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('products-grid');
+            const priceRange = document.getElementById('price-range');
+            const priceValue = document.getElementById('price-value');
+            const categoryFilters = document.querySelectorAll('.category-filter');
+            const sortSelect = document.getElementById('sort-select');
+            const searchInput = document.getElementById('search-input');
+            const countDisplay = document.getElementById('product-count');
+
+            // Check for search query in URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const initialSearch = urlParams.get('search');
+            if (initialSearch) {
+                searchInput.value = initialSearch;
+            }
+
+            function renderProducts(filteredProducts) {
+                grid.innerHTML = '';
+                countDisplay.textContent = `${filteredProducts.length} məhsul tapıldı`;
+
+                if (filteredProducts.length === 0) {
+                    grid.innerHTML = `<div class="no-results">Axtarışınıza uyğun məhsul tapılmadı.</div>`;
+                    return;
+                }
+
+                filteredProducts.forEach(product => {
+                    const isWishlisted = wishlist.some(item => item.id === product.id);
+
+                    const card = document.createElement('div');
+                    card.className = 'product-card';
+                    card.innerHTML = `
+                        <img src="${product.image}" alt="${product.name}" class="product-img">
+                        <div class="product-info">
+                            <p class="product-category">${product.category}</p>
+                            <h3 class="product-title"><a href="#">${product.name}</a></h3>
+                            <p class="product-price">${product.price.toFixed(2)} ₼</p>
+                            <div class="card-actions">
+                                <button class="action-btn" onclick="addToCart(${product.id})" title="Səbətə at">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </button>
+                                <button class="action-btn" onclick="toggleWishlist(${product.id})" title="Bəyənilənlərə əlavə et">
+                                    <i class="${isWishlisted ? 'fas' : 'far'} fa-heart" id="wishlist-icon-${product.id}" style="${isWishlisted ? 'color: var(--error-color);' : ''}"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+
+            function filterAndRender() {
+                let filtered = [...products];
+
+                // Search filter
+                const searchTerm = searchInput.value.toLowerCase();
+                if (searchTerm) {
+                    filtered = filtered.filter(p => p.name.toLowerCase().includes(searchTerm) || p.category.includes(searchTerm));
+                }
+
+                // Category filter
+                const selectedCategories = Array.from(categoryFilters)
+                    .filter(cb => cb.checked && cb.value !== 'bütün')
+                    .map(cb => cb.value);
+                const allChecked = Array.from(categoryFilters).find(cb => cb.value === 'bütün').checked;
+
+                if (!allChecked && selectedCategories.length > 0) {
+                    filtered = filtered.filter(p => selectedCategories.includes(p.category));
+                }
+
+                // Price filter
+                const maxPrice = parseFloat(priceRange.value);
+                filtered = filtered.filter(p => p.price <= maxPrice);
+
+                // Sorting
+                const sortValue = sortSelect.value;
+                if (sortValue === 'price-asc') {
+                    filtered.sort((a, b) => a.price - b.price);
+                } else if (sortValue === 'price-desc') {
+                    filtered.sort((a, b) => b.price - a.price);
+                }
+
+                renderProducts(filtered);
+            }
+
+            // Event Listeners for filters
+            priceRange.addEventListener('input', (e) => {
+                priceValue.textContent = `${e.target.value} ₼`;
+                filterAndRender();
+            });
+
+            categoryFilters.forEach(cb => {
+                cb.addEventListener('change', (e) => {
+                    if (e.target.value === 'bütün' && e.target.checked) {
+                        categoryFilters.forEach(c => { if (c.value !== 'bütün') c.checked = false; });
+                    } else if (e.target.checked) {
+                        const allCb = Array.from(categoryFilters).find(c => c.value === 'bütün');
+                        if (allCb) allCb.checked = false;
+                    }
+                    filterAndRender();
+                });
+            });
+
+            sortSelect.addEventListener('change', filterAndRender);
+
+            searchInput.addEventListener('input', filterAndRender);
+
+            // Initial Render
+            filterAndRender();
+        });
+    </script>
+</body>
+
+</html>

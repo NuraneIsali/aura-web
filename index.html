@@ -1,0 +1,526 @@
+﻿<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura | Zərif Zərgərlik</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <a href="index.html">Aura</a>
+            </div>
+
+            <nav class="nav-links">
+                <a href="index.html" class="active">Ana Səhifə</a>
+                <a href="products.html">Kolleksiya</a>
+                <a href="about.html">Haqqımızda</a>
+                <a href="contact.html">Əlaqə</a>
+            </nav>
+
+            <div class="nav-icons">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Axtarış...">
+                </div>
+
+                <a href="#" id="auth-link" title="Hesab">
+                    <i class="far fa-user"></i>
+                </a>
+
+                <a href="wishlist.html" title="Bəyənilənlər">
+                    <i class="far fa-heart"></i>
+                    <span class="badge is-hidden" id="wishlist-badge">0</span>
+                </a>
+
+                <a href="cart.html" title="Səbət">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="badge is-hidden" id="cart-badge">0</span>
+                </a>
+
+                <button id="theme-toggle" title="Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-slider">
+            <!-- Slide 1 -->
+            <div class="slide active">
+                <img src="https://images.unsplash.com/photo-1599643477877-530eb83abc8e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+                    alt="Zərgərlik 1">
+                <div class="container slide-container">
+                    <div class="slide-content">
+                        <h2>Zərifliyin Yeni Nəfəsi</h2>
+                        <p>Hər anınızı özəl qılacaq unikal zərgərlik kolleksiyamızla tanış olun.</p>
+                        <a href="products.html" class="btn">Kəşf Et</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+                    alt="Zərgərlik 2">
+                <div class="container slide-container">
+                    <div class="slide-content">
+                        <h2>Klassik və Müasir</h2>
+                        <p>Sizin üçün xüsusi olaraq dizayn edilmiş qızıl və gümüş zinət əşyaları.</p>
+                        <a href="products.html" class="btn">Kolleksiyaya Bax</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slider-controls">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="container section-spaced featured-products-section">
+        <div class="section-heading section-heading--compact">
+            <h2>Seçilmiş Modellər</h2>
+            <p>Ən çox bəyənilən və satılan məhsullarımız</p>
+        </div>
+
+        <div class="products-grid-global featured-products-grid" id="featured-products-container">
+            <!-- Products will be injected here by main.js -->
+        </div>
+
+        <div class="section-action-center">
+            <a href="products.html" class="btn btn-outline">Bütün Məhsullar</a>
+        </div>
+    </section>
+
+    <!-- Signature Collection Section -->
+    <section class="home-feature-section">
+        <div class="container home-feature-grid">
+            <div class="home-feature-copy">
+                <span class="section-kicker">Aura Signature</span>
+                <h2>Gundelik zeriflik ucun secilmis parilti</h2>
+                <p>Minimal formalar, ince das detallari ve yumsaq rose-gold tonlari ile hazirlanan yeni secimler hem
+                    gundelik geyime, hem de xususi devetlere rahat uygunlasir.</p>
+                <div class="feature-points">
+                    <div>
+                        <strong>14K / 18K</strong>
+                        <span>qizil ve gumus secimleri</span>
+                    </div>
+                    <div>
+                        <strong>48 saat</strong>
+                        <span>icinde paketleme</span>
+                    </div>
+                    <div>
+                        <strong>Ozel</strong>
+                        <span>hediyye qutusu</span>
+                    </div>
+                </div>
+                <div class="signature-actions">
+                    <a href="products.html" class="btn">Kolleksiyaya Bax</a>
+                    <button type="button" class="btn btn-outline" id="signature-add-btn">Gunun Secimini Al</button>
+                </div>
+                <div class="signature-pick" id="signature-pick" aria-live="polite"></div>
+            </div>
+            <div class="home-feature-media">
+                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+                    alt="Aura signature uzuk kolleksiyasi">
+                <div class="floating-note">
+                    <i class="fas fa-gem"></i>
+                    <span>Yeni sezon incileri</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gift Guide Section -->
+    <section class="gift-guide-section">
+        <div class="container">
+            <div class="section-heading-left">
+                <span class="section-kicker">Hediyye secimi</span>
+                <h2>Her an ucun uygun Aura</h2>
+            </div>
+            <div class="gift-guide-grid">
+                <a href="products.html?search=boyunbagi" class="gift-card" data-gift-category="boyunbagi">
+                    <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                        alt="Ad gunu hediyyesi">
+                    <div>
+                        <span>Ad gunu</span>
+                        <h3>Ince boyunbagilar</h3>
+                    </div>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="products.html?search=uzuk" class="gift-card" data-gift-category="uzuk">
+                    <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                        alt="Nisan hediyyesi">
+                    <div>
+                        <span>Nisan</span>
+                        <h3>Parlaq uzuk destleri</h3>
+                    </div>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="products.html?search=qolbaq" class="gift-card" data-gift-category="qolbaq">
+                    <img src="https://images.unsplash.com/photo-1588444968576-f8fe92d8739d?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                        alt="Ozun ucun zergerlik">
+                    <div>
+                        <span>Ozun ucun</span>
+                        <h3>Gundelik qolbaqlar</h3>
+                    </div>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section-spaced section-muted">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Nəsilə Güvən</h2>
+                <p>Aura-da alış-veriş sadəcə bir seçim deyil, bu
+                    bir yaşam tərzisidir</p>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <h3>Sürətli Çatdırılma</h3>
+                    <p>Sifarişiniz 2-3 gün ərzində sizi əldə çatacaq. Güvənli və
+                        qoruma paket.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>100% Orijinal</h3>
+                    <p>Bütün məhsullarımız sertifikatlı və orijinaldır. Təkrarlanan
+                        kəmiyyət qəbuledilməz.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <h3>30 Gün Qaytarma</h3>
+                    <p>Məhsul bəyənmədiyiniz halda heç bir sual olmadan qaytarma
+                        həyata keçirin.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Dəstək</h3>
+                    <p>Suallarınız varsa həmişə hazır olan müştəri xidmətimizə
+                        müraciət edin.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Atelier Process Section -->
+    <section class="atelier-section">
+        <div class="container">
+            <div class="section-heading-center">
+                <span class="section-kicker">Ustaligin izi</span>
+                <h2>Her detal sakit bir prosesden kecir</h2>
+                <p>Secimden qablasdirmaya qeder her merhelede mehsulun formasi, das pariltisi ve rahatligi ayrica
+                    yoxlanilir.</p>
+            </div>
+            <div class="atelier-steps">
+                <div class="atelier-step active" data-process-title="Material secimi"
+                    data-process-text="Aura modellərində metal tonu, daş parıltısı və istifadə rahatlığı bir yerdə yoxlanılır. Uyğun olmayan detallar kolleksiyaya daxil edilmir.">
+                    <span>01</span>
+                    <h3>Material secimi</h3>
+                    <p>Ton, tekstura ve das uygunlugu kolleksiyanin xarakterine gore secilir.</p>
+                </div>
+                <div class="atelier-step" data-process-title="Ince isleme"
+                    data-process-text="Usta hər modelin kilidini, çəkisini və formanın tarazlığını ayrıca işləyir ki, zinət əşyası həm yüngül, həm də dayanıqlı olsun.">
+                    <span>02</span>
+                    <h3>Ince isleme</h3>
+                    <p>Her model gundelik istifade ucun yungul, balansli ve rahat hazirlanir.</p>
+                </div>
+                <div class="atelier-step" data-process-title="Son yoxlama"
+                    data-process-text="Paketlənmədən əvvəl parıltı, səth təmizliyi və mexanizm yoxlanılır. Məhsul hədiyyə qutusuna hazır vəziyyətdə yerləşdirilir.">
+                    <span>03</span>
+                    <h3>Son yoxlama</h3>
+                    <p>Parilti, kilid mexanizmi ve paketleme teqdimatdan evvel diqqetle tamamlanir.</p>
+                </div>
+            </div>
+            <div class="atelier-detail" id="atelier-detail" aria-live="polite">
+                <h3>Material secimi</h3>
+                <p>Aura modellərində metal tonu, daş parıltısı və istifadə rahatlığı bir yerdə yoxlanılır. Uyğun olmayan
+                    detallar kolleksiyaya daxil edilmir.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section-spaced">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Kateqoriyalar</h2>
+                <p>Siz axtardığınız hər şeyi burada tapacaqsınız
+                </p>
+            </div>
+
+            <div class="category-grid">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                        alt="Qaladiqalar" class="category-image">
+                    <div class="category-overlay">
+                        <h3>Qaladiqalar</h3>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                        alt="Sümüklə Ziynətlər">
+                    <div class="category-overlay">
+                        <h3>Sümüklə Ziynətlər</h3>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                        alt="Cütlüklər">
+                    <div class="category-overlay">
+                        <h3>Cütlüklər</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lookbook Section -->
+    <section class="lookbook-section">
+        <div class="container lookbook-grid">
+            <div class="lookbook-large">
+                <img class="lookbook-image"
+                    src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+                    alt="Aura zergerlik lookbook" data-caption="Yumsaq tonlarla tamamlanan obrazlar">
+                <div>
+                    <span class="section-kicker">Lookbook</span>
+                    <h2>Yumsaq tonlarla tamamlanan obrazlar</h2>
+                </div>
+            </div>
+            <div class="lookbook-small">
+                <img class="lookbook-image"
+                    src="https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                    alt="Qizil sirgalar" data-caption="Qizil sirgalar">
+                <img class="lookbook-image"
+                    src="https://images.unsplash.com/photo-1608042314453-ae338d80c427?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                    alt="Zerif qolbaq" data-caption="Zerif qolbaq">
+            </div>
+        </div>
+    </section>
+
+    <div class="lookbook-modal" id="lookbook-modal" aria-hidden="true">
+        <button type="button" class="lookbook-close" aria-label="Bagla">
+            <i class="fas fa-times"></i>
+        </button>
+        <button type="button" class="lookbook-nav lookbook-prev" aria-label="Evvelki sekil">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <img src="" alt="">
+        <p></p>
+        <button type="button" class="lookbook-nav lookbook-next" aria-label="Novbeti sekil">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <!-- Testimonials Section -->
+    <section class="section-spaced section-secondary">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Müştəri Rəyləri</h2>
+                <p>Birliklərimizi sevirlər</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Sifariş verdiyim qızıl üzüyün keyfiyyəti
+                        çox göz alıcı idi. Qiyməti də makul idi."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">
+                            AY</div>
+                        <div>
+                            <h4>Ayşə Yusifova</h4>
+                            <p>Fərqlənmişdir</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Sevgilim üçün aldığım bıllurlu üzüyü o
+                        çox sevirdi. Paketlənmə də çox xoş idi."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">
+                            FM</div>
+                        <div>
+                            <h4>Fərid Məmmədov</h4>
+                            <p>Təsdiqlənmiş Alıcı</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Müşəri xidməti çox peşəkar idi. Hər suala
+                        cavab verdilər. Yenidən satın alacağam!"</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">
+                            LS</div>
+                        <div>
+                            <h4>Leyla Samadova</h4>
+                            <p>VIP Müştəri</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Banner Section -->
+    <section class="promo-section">
+        <div class="container promo-container">
+            <div class="promo-media">
+                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                    alt="Kolleksiya" class="promo-image">
+            </div>
+            <div class="promo-copy">
+                <h2>Xüsusi Anlar Üçün</h2>
+                <p>Gözqamaşdırıcı
+                    kolleksiyamızla özünüzü və sevdiklərinizi sevindirin. Hər bir detalında sevgi və ustalıq gizlidir.
+                </p>
+                <a href="products.html" class="btn btn-light">İndi
+                    Alış-veriş Et</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="section-spaced section-muted">
+        <div class="container newsletter-container">
+            <h2>Yeni Məhsullardan Xəbərdar Olun</h2>
+            <p>Eksklyuziv təkliflərimiz,
+                endirimlərimiz və yeni kolleksiyalar haqqında əvvəllər bilin.</p>
+
+            <form class="newsletter-form">
+                <input type="email" placeholder="Email ünvanınızı daxil edin..." required class="newsletter-input">
+                <button type="submit" class="btn">Abunə Ol</button>
+            </form>
+
+            <p>Qeydiyyat etməklə, siz spam almamağı qəbul edirsiz.
+            </p>
+        </div>
+    </section>
+
+    <!-- Trending Section -->
+    <section class="section-spaced">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Trendi Məhsullar</h2>
+                <p>Bu ay ən çox axtarılan məhsullar</p>
+            </div>
+
+            <div class="trending-grid" id="trending-products-container">
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">Aura</a>
+                    <p>Müasir və klassik dizaynları özündə birləşdirən premium zərgərlik markası. Hər detalında incəlik
+                        və zəriflik gizlidir.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Sürətli Keçidlər</h4>
+                    <ul>
+                        <li><a href="index.html">Ana Səhifə</a></li>
+                        <li><a href="products.html">Kolleksiya</a></li>
+                        <li><a href="about.html">Haqqımızda</a></li>
+                        <li><a href="contact.html">Əlaqə</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Kömək</h4>
+                    <ul>
+                        <li><a href="#">Sifarişin İzlənməsi</a></li>
+                        <li><a href="#">Çatdırılma və Qaytarma</a></li>
+                        <li><a href="#">Tez-tez Verilən Suallar</a></li>
+                        <li><a href="#">Məxfilik Siyasəti</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Bizi İzləyin</h4>
+                    <p>Ən son yeniliklərdən xəbərdar olun.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Aura Zərgərlik. Bütün hüquqlar qorunur.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/main.js"></script>
+
+    <!-- Simple search redirection logic -->
+    <script>
+        document.getElementById('search-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                const query = this.value.trim();
+                if (query) {
+                    window.location.href = `products.html?search=${encodeURIComponent(query)}`;
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
